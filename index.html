@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اليوم العالمي للغة العربية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#0f4c3a;
+    --green-2:#16664e;
+    --gold:#c9a227;
+    --gold-soft:#f3e6b8;
+    --cream:#fbf7ec;
+    --ink:#1d2a24;
+    --muted:#5b6b63;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Tajawal','Segoe UI',Tahoma,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.9;
+    font-size:18px;
+  }
+  a{color:inherit}
+
+  /* شريط التنقل */
+  nav{
+    position:sticky;top:0;z-index:20;
+    background:var(--green);
+    box-shadow:0 2px 12px rgba(0,0,0,.15);
+  }
+  nav ul{
+    list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;
+    max-width:1100px;margin:auto;padding:8px 16px;
+  }
+  nav a{
+    display:block;padding:6px 14px;border-radius:20px;text-decoration:none;
+    color:#fff;font-weight:500;font-size:16px;transition:.2s;
+  }
+  nav a:hover{background:var(--gold);color:var(--green)}
+
+  /* الواجهة */
+  header{
+    position:relative;overflow:hidden;text-align:center;color:#fff;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(201,162,39,.25), transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(201,162,39,.2), transparent 45%),
+      linear-gradient(160deg,var(--green) 0%,var(--green-2) 100%);
+    padding:70px 16px 90px;
+  }
+  .letters-bg{
+    position:absolute;inset:0;pointer-events:none;
+    font-family:'Amiri',serif;font-size:60px;color:rgba(255,255,255,.06);
+    display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:24px;
+    line-height:1.3;padding:10px;
+  }
+  header .date-badge{
+    position:relative;display:inline-block;background:var(--gold);color:var(--green);
+    padding:6px 22px;border-radius:30px;font-weight:700;margin-bottom:18px;
+  }
+  header h1{
+    position:relative;font-family:'Reem Kufi','Amiri',serif;
+    font-size:clamp(36px,7vw,72px);line-height:1.3;
+    text-shadow:0 4px 18px rgba(0,0,0,.25);
+  }
+  header h1 span{color:var(--gold)}
+  header .verse{
+    position:relative;font-family:'Amiri',serif;font-size:clamp(20px,3.4vw,28px);
+    margin-top:18px;color:var(--gold-soft);
+  }
+  header .verse small{display:block;font-size:16px;opacity:.8;font-family:'Tajawal',sans-serif}
+
+  /* بطاقة الطالب */
+  .student{
+    position:relative;max-width:620px;margin:-55px auto 0;z-index:5;
+    background:var(--card);border-radius:20px;padding:26px 28px;
+    box-shadow:0 12px 35px rgba(15,76,58,.18);
+    border-top:6px solid var(--gold);
+    display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center;
+  }
+  .student div{padding:6px}
+  .student .label{color:var(--muted);font-size:15px}
+  .student .value{font-weight:700;font-size:20px;color:var(--green)}
+  @media (max-width:600px){
+    .student{grid-template-columns:1fr;margin:-45px 16px 0}
+  }
+
+  /* الأقسام */
+  main{max-width:1100px;margin:auto;padding:0 16px}
+  section{padding:60px 0 10px}
+  h2{
+    font-family:'Reem Kufi',serif;font-size:clamp(28px,4.5vw,38px);color:var(--green);
+    text-align:center;margin-bottom:28px;
+  }
+  h2::after{
+    content:"";display:block;width:80px;height:4px;background:var(--gold);
+    margin:10px auto 0;border-radius:2px;
+  }
+  .card{
+    background:var(--card);border-radius:18px;padding:26px;
+    box-shadow:0 6px 20px rgba(0,0,0,.06);
+  }
+  .card p+p{margin-top:12px}
+
+  /* العد التنازلي */
+  .countdown{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:22px}
+  .countdown div{
+    background:var(--green);color:#fff;border-radius:14px;min-width:90px;padding:12px 8px;text-align:center;
+  }
+  .countdown b{display:block;font-size:34px;color:var(--gold);line-height:1.2}
+  .countdown-msg{text-align:center;margin-top:14px;font-weight:700;color:var(--green)}
+
+  /* الخط الزمني */
+  .timeline{position:relative;max-width:800px;margin:auto}
+  .timeline::before{
+    content:"";position:absolute;top:0;bottom:0;right:22px;width:4px;background:var(--gold-soft);border-radius:2px;
+  }
+  .t-item{position:relative;padding-right:64px;margin-bottom:22px}
+  .t-item::before{
+    content:"";position:absolute;right:12px;top:22px;width:24px;height:24px;border-radius:50%;
+    background:var(--gold);border:5px solid var(--cream);
+  }
+  .t-item .year{font-weight:700;color:var(--gold);font-size:22px}
+
+  /* الحقائق */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+  .fact{text-align:center;border-bottom:4px solid var(--gold);transition:transform .25s}
+  .fact:hover{transform:translateY(-6px)}
+  .fact .num{font-family:'Reem Kufi',serif;font-size:44px;color:var(--green);line-height:1.3}
+  .fact .icon{font-size:38px}
+
+  /* الحروف */
+  .alphabet{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+  .alphabet button{
+    font-family:'Amiri',serif;font-size:30px;width:62px;height:62px;border-radius:14px;
+    border:2px solid var(--gold-soft);background:#fff;color:var(--green);cursor:pointer;transition:.2s;
+  }
+  .alphabet button:hover,.alphabet button.active{background:var(--green);color:var(--gold);border-color:var(--green)}
+  .letter-info{
+    text-align:center;margin-top:20px;min-height:110px;
+  }
+  .letter-info .big{font-family:'Amiri',serif;font-size:60px;color:var(--gold);line-height:1.2}
+
+  /* الشعر */
+  .poem{
+    background:linear-gradient(160deg,var(--green),var(--green-2));color:#fff;text-align:center;
+    font-family:'Amiri',serif;
+  }
+  .poem .bayt{
+    display:grid;grid-template-columns:1fr 1fr;gap:30px;font-size:clamp(20px,3vw,27px);
+    padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.2);
+  }
+  .poem .bayt:last-of-type{border-bottom:none}
+  .poem .poet{color:var(--gold);margin-top:16px;font-size:20px}
+  @media (max-width:600px){ .poem .bayt{grid-template-columns:1fr;gap:4px} }
+
+  /* المسابقة */
+  .quiz-q{font-weight:700;font-size:21px;margin-bottom:14px;color:var(--green)}
+  .options{display:grid;gap:10px}
+  .options button{
+    font-family:inherit;font-size:18px;text-align:right;padding:12px 18px;border-radius:12px;
+    border:2px solid #e6e1d0;background:#fff;cursor:pointer;transition:.2s;color:var(--ink);
+  }
+  .options button:hover:not(:disabled){border-color:var(--gold);background:var(--cream)}
+  .options button.correct{background:#d9f2e3;border-color:#2e9e5b}
+  .options button.wrong{background:#fbe0e0;border-color:#d34b4b}
+  .quiz-footer{display:flex;justify-content:space-between;align-items:center;margin-top:18px;flex-wrap:wrap;gap:10px}
+  .btn{
+    font-family:inherit;font-size:17px;font-weight:700;background:var(--gold);color:var(--green);
+    border:none;padding:10px 26px;border-radius:30px;cursor:pointer;
+  }
+  .btn:disabled{opacity:.4;cursor:default}
+  .progress{height:8px;background:#eee6cc;border-radius:4px;margin-bottom:18px;overflow:hidden}
+  .progress span{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+
+  footer{
+    margin-top:70px;background:var(--green);color:#fff;text-align:center;padding:30px 16px;
+  }
+  footer b{color:var(--gold)}
+
+  .reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}
+  .reveal.show{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <ul>
+    <li><a href="#about">عن اليوم</a></li>
+    <li><a href="#history">تاريخه</a></li>
+    <li><a href="#facts">حقائق</a></li>
+    <li><a href="#letters">الحروف</a></li>
+    <li><a href="#poem">في حب العربية</a></li>
+    <li><a href="#quiz">مسابقة</a></li>
+  </ul>
+</nav>
+
+<header>
+  <div class="letters-bg" aria-hidden="true">أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن هـ و ي أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن هـ و ي</div>
+  <div class="date-badge">١٨ ديسمبر</div>
+  <h1>اليوم العالمي<br>لِـ<span>لغة العربية</span></h1>
+  <p class="verse">﴿ إِنَّا أَنزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ ﴾<small>سورة يوسف – الآية ٢</small></p>
+</header>
+
+<div class="student">
+  <div><div class="label">إعداد الطالب</div><div class="value">علي عبدالله الكثيري</div></div>
+  <div><div class="label">الصف</div><div class="value">الأول الثانوي</div></div>
+  <div><div class="label">الفصل</div><div class="value">1/8</div></div>
+</div>
+
+<main>
+
+  <section id="about" class="reveal">
+    <h2>عن اليوم العالمي للغة العربية</h2>
+    <div class="card">
+      <p>يحتفل العالم في <b>الثامن عشر من ديسمبر</b> من كل عام باليوم العالمي للغة العربية، وهو اليوم الذي اعتمدت فيه الجمعية العامة للأمم المتحدة اللغة العربية لغةً رسميةً من لغات العمل فيها عام ١٩٧٣م.</p>
+      <p>واللغة العربية لغة القرآن الكريم، ولغة الحضارة والعلم والأدب، حملت عبر القرون علوم الطب والفلك والرياضيات والفلسفة، وأثّرت في كثير من لغات العالم. ويهدف هذا اليوم إلى نشر الوعي بتاريخ اللغة العربية وثقافتها، وتشجيع أبنائها على الاعتزاز بها واستخدامها.</p>
+      <div class="countdown" id="countdown"></div>
+      <p class="countdown-msg" id="countdown-msg"></p>
+    </div>
+  </section>
+
+  <section id="history" class="reveal">
+    <h2>محطات في تاريخ اليوم</h2>
+    <div class="timeline">
+      <div class="t-item card">
+        <div class="year">١٩٦٠م</div>
+        قررت منظمة اليونسكو استخدام اللغة العربية في المؤتمرات الإقليمية التي تُعقد في البلدان الناطقة بها.
+      </div>
+      <div class="t-item card">
+        <div class="year">١٨ ديسمبر ١٩٧٣م</div>
+        أصدرت الجمعية العامة للأمم المتحدة قرارها بإدخال اللغة العربية ضمن اللغات الرسمية ولغات العمل في الأمم المتحدة.
+      </div>
+      <div class="t-item card">
+        <div class="year">٢٠١٢م</div>
+        بدأ الاحتفال رسميًا بيوم ١٨ ديسمبر يومًا عالميًا للغة العربية بمبادرة من اليونسكو.
+      </div>
+      <div class="t-item card">
+        <div class="year">اليوم</div>
+        تحتفل المدارس والجامعات والمؤسسات حول العالم بهذا اليوم بالمسابقات والفعاليات الثقافية والخط العربي والشعر.
+      </div>
+    </div>
+  </section>
+
+  <section id="facts" class="reveal">
+    <h2>حقائق عن لغتنا</h2>
+    <div class="grid">
+      <div class="card fact"><div class="num">٢٨</div>حرفًا في الأبجدية العربية</div>
+      <div class="card fact"><div class="num">+٤٠٠</div>مليون متحدث بها حول العالم</div>
+      <div class="card fact"><div class="num">٦</div>لغات رسمية في الأمم المتحدة والعربية إحداها</div>
+      <div class="card fact"><div class="icon">✍️</div>تُكتب من اليمين إلى اليسار، ولها فنون خط متعددة كالنسخ والثلث والديواني والكوفي</div>
+      <div class="card fact"><div class="icon">📖</div>لغة القرآن الكريم، وبها يؤدي أكثر من مليار ونصف مسلم صلاتهم</div>
+      <div class="card fact"><div class="icon">🌍</div>دخلت كثير من كلماتها لغات أخرى مثل: السكر، القطن، الجبر، الكيمياء</div>
+    </div>
+  </section>
+
+  <section id="letters" class="reveal">
+    <h2>حروف لغتي</h2>
+    <div class="card">
+      <p style="text-align:center;margin-bottom:18px">اضغط على أي حرف لترى كلمة تبدأ به</p>
+      <div class="alphabet" id="alphabet"></div>
+      <div class="letter-info" id="letter-info"></div>
+    </div>
+  </section>
+
+  <section id="poem" class="reveal">
+    <h2>في حب العربية</h2>
+    <div class="card poem">
+      <div class="bayt"><span>وَسِعْتُ كِتابَ اللهِ لَفْظًا وغايةً</span><span>وما ضِقْتُ عن آيٍ بهِ وعِظاتِ</span></div>
+      <div class="bayt"><span>فكيفَ أضيقُ اليومَ عن وصفِ آلةٍ</span><span>وتنسيقِ أسماءٍ لمخترَعاتِ</span></div>
+      <div class="bayt"><span>أنا البحرُ في أحشائهِ الدُّرُّ كامنٌ</span><span>فهل سألوا الغوّاصَ عن صدفاتي</span></div>
+      <div class="poet">— الشاعر حافظ إبراهيم</div>
+    </div>
+  </section>
+
+  <section id="quiz" class="reveal">
+    <h2>مسابقة اللغة العربية</h2>
+    <div class="card">
+      <div class="progress"><span id="bar"></span></div>
+      <div id="quiz-box"></div>
+      <div class="quiz-footer">
+        <span id="score">النتيجة: 0</span>
+        <button class="btn" id="next" disabled>السؤال التالي</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>عمل الطالب: <b>علي عبدالله الكثيري</b> — الصف الأول الثانوي — الفصل <b>1/8</b></p>
+  <p>بمناسبة اليوم العالمي للغة العربية ٢٠٢٦م</p>
+  <p style="font-family:'Amiri',serif;font-size:22px;margin-top:8px;color:var(--gold-soft)">لغتي هويتي .. وبها أعتز</p>
+</footer>
+
+<script>
+  /* العد التنازلي ليوم 18 ديسمبر */
+  (function(){
+    var box = document.getElementById('countdown');
+    var msg = document.getElementById('countdown-msg');
+    function ar(n){ return String(n).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+    function tick(){
+      var now = new Date();
+      var y = now.getFullYear();
+      var target = new Date(y, 11, 18);
+      var end = new Date(y, 11, 19);
+      if (now >= target && now < end){
+        box.innerHTML = '';
+        msg.textContent = '🎉 اليوم هو اليوم العالمي للغة العربية! كل عام ولغتنا بخير 🎉';
+        return;
+      }
+      if (now >= end) target = new Date(y + 1, 11, 18);
+      var diff = target - now;
+      var d = Math.floor(diff / 86400000);
+      var h = Math.floor(diff / 3600000) % 24;
+      var m = Math.floor(diff / 60000) % 60;
+      var s = Math.floor(diff / 1000) % 60;
+      box.innerHTML =
+        '<div><b>' + ar(d) + '</b>يوم</div>' +
+        '<div><b>' + ar(h) + '</b>ساعة</div>' +
+        '<div><b>' + ar(m) + '</b>دقيقة</div>' +
+        '<div><b>' + ar(s) + '</b>ثانية</div>';
+      msg.textContent = 'متبقٍ على اليوم العالمي للغة العربية';
+    }
+    tick(); setInterval(tick, 1000);
+  })();
+
+  /* الحروف */
+  (function(){
+    var words = {
+      'أ':'أسد','ب':'بحر','ت':'تمر','ث':'ثعلب','ج':'جمل','ح':'حصان','خ':'خيمة','د':'دفتر',
+      'ذ':'ذهب','ر':'رمان','ز':'زيتون','س':'سماء','ش':'شمس','ص':'صقر','ض':'ضوء','ط':'طائرة',
+      'ظ':'ظبي','ع':'عين','غ':'غيمة','ف':'فراشة','ق':'قمر','ك':'كتاب','ل':'ليمون','م':'مسجد',
+      'ن':'نخلة','هـ':'هلال','و':'وردة','ي':'يمامة'
+    };
+    var wrap = document.getElementById('alphabet');
+    var info = document.getElementById('letter-info');
+    Object.keys(words).forEach(function(l){
+      var b = document.createElement('button');
+      b.textContent = l;
+      b.onclick = function(){
+        wrap.querySelectorAll('button').forEach(function(x){ x.classList.remove('active'); });
+        b.classList.add('active');
+        info.innerHTML = '<div class="big">' + l + '</div><div>' + l.replace('ـ','') + ' .. ' + words[l] + '</div>';
+      };
+      wrap.appendChild(b);
+    });
+  })();
+
+  /* المسابقة */
+  (function(){
+    var qs = [
+      { q:'في أي يوم يُحتفل باليوم العالمي للغة العربية؟', o:['١ يناير','١٨ ديسمبر','٢١ مارس','٥ أكتوبر'], a:1 },
+      { q:'كم عدد حروف اللغة العربية؟', o:['٢٦ حرفًا','٣٠ حرفًا','٢٨ حرفًا','٢٤ حرفًا'], a:2 },
+      { q:'ما المنظمة التي بادرت بالاحتفال بهذا اليوم؟', o:['اليونسكو','الفيفا','منظمة الصحة العالمية','اليونيسف'], a:0 },
+      { q:'من قائل: «أنا البحر في أحشائه الدر كامن»؟', o:['المتنبي','أحمد شوقي','حافظ إبراهيم','امرؤ القيس'], a:2 },
+      { q:'في أي عام أصبحت العربية لغة رسمية في الأمم المتحدة؟', o:['١٩٤٥م','١٩٧٣م','٢٠٠٠م','٢٠١٢م'], a:1 },
+      { q:'أي من هذه الخطوط خط عربي؟', o:['الثلث','اللاتيني','الهيروغليفي','المسماري'], a:0 }
+    ];
+    var i = 0, score = 0;
+    var box = document.getElementById('quiz-box');
+    var next = document.getElementById('next');
+    var scoreEl = document.getElementById('score');
+    var bar = document.getElementById('bar');
+
+    function render(){
+      bar.style.width = (i / qs.length * 100) + '%';
+      if (i >= qs.length){
+        var msg = score === qs.length ? 'ممتاز! أنت بطل اللغة العربية 🏆' :
+                  score >= qs.length / 2 ? 'أحسنت! أداء جميل 👏' : 'حاول مرة أخرى، ولغتك تستحق 💪';
+        box.innerHTML = '<p class="quiz-q" style="text-align:center">انتهت المسابقة!<br>نتيجتك: ' + score + ' من ' + qs.length + '</p><p style="text-align:center">' + msg + '</p>';
+        next.textContent = 'إعادة المسابقة';
+        next.disabled = false;
+        return;
+      }
+      var q = qs[i];
+      box.innerHTML = '<p class="quiz-q">' + (i + 1) + '. ' + q.q + '</p><div class="options"></div>';
+      var opts = box.querySelector('.options');
+      q.o.forEach(function(t, k){
+        var b = document.createElement('button');
+        b.textContent = t;
+        b.onclick = function(){
+          opts.querySelectorAll('button').forEach(function(x){ x.disabled = true; });
+          if (k === q.a){ b.classList.add('correct'); score++; }
+          else { b.classList.add('wrong'); opts.children[q.a].classList.add('correct'); }
+          scoreEl.textContent = 'النتيجة: ' + score;
+          next.disabled = false;
+        };
+        opts.appendChild(b);
+      });
+      next.textContent = 'السؤال التالي';
+      next.disabled = true;
+    }
+    next.onclick = function(){
+      if (i >= qs.length){ i = 0; score = 0; scoreEl.textContent = 'النتيجة: 0'; }
+      else i++;
+      render();
+    };
+    render();
+  })();
+
+  /* ظهور الأقسام عند التمرير */
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)){ els.forEach(function(e){ e.classList.add('show'); }); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
+    }, { threshold:.12 });
+    els.forEach(function(e){ io.observe(e); });
+  })();
+</script>
+</body>
+</html>
